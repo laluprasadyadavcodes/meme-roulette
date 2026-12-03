@@ -4,18 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Meme Roulette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Meme Roulette 🎰</h1>
-  <p>One click. One meme. Zero productivity.</p>
+  <div class="stripe"></div>
+  <div class="fringe"></div>
 
-  <button id="spin-btn">Spin</button>
-  <p id="status"></p>
+  <header>
+    <h1>Meme Roulette</h1>
+    <p class="tagline" lang="hi">बुरी नज़र वाले, तेरा मीम काला 🧿</p>
+  </header>
 
-  <h2 id="meme-title"></h2>
-  <img id="meme-img" alt="A random meme" hidden>
-  <button id="copy-btn" class="secondary" hidden>Copy link</button>
+  <main class="truck-panel">
+    <button id="spin-btn">Chalo 🚚</button>
+    <p id="status"></p>
+    <h2 id="meme-title"></h2>
+    <img id="meme-img" alt="A random meme" hidden>
+    <button id="copy-btn" class="secondary" hidden>Copy link</button>
+  </main>
+
+  <footer>
+    <div class="stripe"></div>
+    <p class="horn-ok">HORN <span class="ok">OK</span> PLEASE</p>
+    <p class="dipper">🪷 USE DIPPER AT NIGHT 🪷</p>
+  </footer>
 
   <script src="app.js"></script>
 </body>

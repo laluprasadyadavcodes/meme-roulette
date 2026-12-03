@@ -1,5 +1,20 @@
+:root {
+  --pink: #ff2e88;
+  --yellow: #ffd60a;
+  --teal: #00a896;
+  --green: #2bb24c;
+  --red: #e63946;
+  --blue: #1d3fbb;
+  --ink: #1b1b1b;
+  --cream: #fff4d6;
+}
+
 * {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -8,46 +23,149 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 40px 16px;
   font-family: system-ui, -apple-system, sans-serif;
-  background: #0f0f14;
-  color: #f2f2f2;
+  color: var(--ink);
   text-align: center;
+  background-color: var(--yellow);
+  background-image: radial-gradient(circle, var(--pink) 2px, transparent 3px);
+  background-size: 28px 28px;
+}
+
+.stripe {
+  width: 100%;
+  height: 22px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--red) 0 14px,
+    var(--yellow) 14px 28px,
+    var(--green) 28px 42px,
+    var(--blue) 42px 56px
+  );
+}
+
+.fringe {
+  width: 100%;
+  height: 18px;
+  background: radial-gradient(circle at 50% 0, var(--pink) 9px, transparent 10px);
+  background-size: 22px 18px;
+}
+
+header {
+  padding: 32px 16px 8px;
 }
 
 h1 {
-  font-size: 2.5rem;
+  font-family: "Yatra One", cursive;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
   margin: 0;
+  color: var(--pink);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 4px 4px 0 var(--ink), 8px 8px 0 var(--teal);
+  letter-spacing: 2px;
+}
+
+.tagline {
+  font-family: "Yatra One", cursive;
+  font-size: 1.3rem;
+  margin: 12px 0 0;
+}
+
+.truck-panel {
+  width: min(92%, 560px);
+  margin: 40px 0;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background: var(--cream);
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 6px var(--teal),
+    0 0 0 12px var(--yellow),
+    0 0 0 18px var(--red),
+    12px 12px 0 18px var(--ink);
 }
 
 button {
-  font-size: 1.1rem;
-  padding: 12px 28px;
-  border: none;
-  border-radius: 999px;
-  background: #ff3e6c;
-  color: white;
+  font-family: "Yatra One", cursive;
+  font-size: 1.4rem;
+  padding: 10px 32px;
+  color: var(--yellow);
+  background: var(--red);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--ink);
   cursor: pointer;
-  transition: transform 0.1s;
+  transition: transform 0.1s, box-shadow 0.1s;
 }
 
 button:hover {
-  transform: scale(1.05);
+  transform: rotate(-2deg) scale(1.05);
+}
+
+button:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--ink);
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.6;
   cursor: wait;
 }
 
 .secondary {
-  background: transparent;
-  border: 2px solid #ff3e6c;
+  font-size: 1.1rem;
+  background: var(--teal);
+  color: var(--cream);
+}
+
+#status {
+  margin: 0;
+  font-weight: bold;
+  color: var(--red);
+}
+
+#meme-title {
+  font-family: "Yatra One", cursive;
+  margin: 0;
+  color: var(--blue);
 }
 
 #meme-img {
   max-width: 100%;
-  max-height: 70vh;
-  border-radius: 12px;
+  max-height: 60vh;
+  border: 6px solid var(--ink);
+  border-radius: 10px;
+}
+
+footer {
+  width: 100%;
+  margin-top: auto;
+  padding-bottom: 16px;
+  background: var(--ink);
+  color: var(--yellow);
+  font-family: "Yatra One", cursive;
+}
+
+.horn-ok {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  margin: 20px 0 4px;
+  letter-spacing: 3px;
+}
+
+.ok {
+  display: inline-block;
+  padding: 4px 18px;
+  background: var(--pink);
+  color: var(--cream);
+  border: 3px dashed var(--yellow);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+
+.dipper {
+  margin: 0;
+  color: var(--teal);
+  letter-spacing: 2px;
 }
