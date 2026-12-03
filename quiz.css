@@ -1,0 +1,179 @@
+/* =============================================================
+   Quiz-only extras.
+   The truck-art theme (colours, buttons, panel, footer) comes
+   from styles.css — this file only adds what the quiz needs.
+   ============================================================= */
+
+/* each screen fills the panel and stacks its children */
+.truck-panel > section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.truck-panel p {
+  margin: 0;
+}
+
+.small {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.status-text {
+  font-family: "Yatra One", cursive;
+  font-size: 1.3rem;
+  color: var(--red);
+}
+
+.vote-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* 👍 button: teal like the Copy link button */
+.vote-yes {
+  font-size: 1.4rem;
+}
+
+/* ---------- progress bar ---------- */
+.progress {
+  width: 100%;
+  height: 16px;
+  background: white;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  width: 0%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--red) 0 10px,
+    var(--yellow) 10px 20px,
+    var(--green) 20px 30px,
+    var(--blue) 30px 40px
+  );
+  transition: width 0.3s;
+}
+
+/* ---------- little truck wobble when you vote ---------- */
+.flash-yes { animation: wobbleYes 0.3s; }
+.flash-no { animation: wobbleNo 0.3s; }
+
+@keyframes wobbleYes {
+  50% { transform: rotate(1.5deg) scale(1.02); }
+}
+@keyframes wobbleNo {
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* ---------- loading spinner (a spinning wheel) ---------- */
+.spinner {
+  width: 56px;
+  height: 56px;
+  border: 8px dashed var(--pink);
+  border-radius: 50%;
+  outline: 4px solid var(--ink);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- results ---------- */
+#result-title {
+  font-family: "Yatra One", cursive;
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  margin: 0;
+  color: var(--pink);
+  -webkit-text-stroke: 1px var(--ink);
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+#hexagon {
+  width: 100%;
+  max-width: 400px;
+}
+
+#hexagon .grid {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.2;
+}
+
+#hexagon .spoke {
+  stroke: var(--ink);
+  stroke-opacity: 0.2;
+}
+
+#hexagon .user-shape {
+  fill: var(--pink);
+  fill-opacity: 0.5;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  transform-origin: 200px 200px;
+  animation: grow 0.8s ease-out;
+}
+
+#hexagon .dot {
+  fill: var(--yellow);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+#hexagon .axis-label {
+  font-family: "Yatra One", cursive;
+  font-size: 18px;
+  fill: var(--ink);
+}
+
+#hexagon .axis-label.low {
+  fill: var(--ink);
+  opacity: 0.4;
+}
+
+#hexagon .axis-value {
+  font-size: 14px;
+  font-weight: bold;
+  fill: var(--red);
+}
+
+@keyframes grow {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+#axis-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+#axis-list li {
+  padding: 6px 0;
+  border-bottom: 2px dashed var(--teal);
+}
+
+/* ---------- back link ---------- */
+.back-link {
+  margin: 8px 0 48px;
+  font-family: "Yatra One", cursive;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.back-link:hover {
+  color: var(--pink);
+}

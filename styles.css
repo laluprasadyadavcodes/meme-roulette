@@ -1,3 +1,4 @@
+
 :root {
   --pink: #ff2e88;
   --yellow: #ffd60a;
@@ -168,4 +169,55 @@ footer {
   margin: 0;
   color: var(--teal);
   letter-spacing: 2px;
+}
+
+/* ===== "Test Your Humour" sign (links to quiz.html) ===== */
+.quiz-sign {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 56px;
+  padding: 12px 30px;
+  font-family: "Yatra One", cursive;
+  font-size: 1.4rem;
+  color: var(--cream);
+  background: var(--teal);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 5px 5px 0 var(--ink);
+  text-decoration: none;
+  transform: rotate(-2deg);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.quiz-sign small {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: var(--yellow);
+}
+
+.quiz-sign:hover {
+  transform: rotate(1deg) scale(1.05);
+}
+
+.quiz-sign:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.quiz-sign-tag {
+  position: absolute;
+  top: -14px;
+  right: -16px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  color: var(--cream);
+  background: var(--pink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  transform: rotate(12deg);
 }

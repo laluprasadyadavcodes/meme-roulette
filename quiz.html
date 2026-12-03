@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Humour Hexagon · Meme Roulette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yatra+One&display=swap">
+  <!-- Shared truck-art theme first, then quiz-only extras -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+  <div class="stripe"></div>
+  <div class="fringe"></div>
+
+  <header>
+    <h1>Humour Hexagon</h1>
+    <p class="tagline" lang="hi">हँसी का हिसाब होगा 🔺</p>
+  </header>
+
+  <main class="truck-panel">
+    <!-- SCREEN 1: intro -->
+    <section id="intro-screen">
+      <p>Rate 10 live memes. We judge your soul on six axes.</p>
+      <button id="start-btn">Shuru Karo 🚚</button>
+      <p id="last-result" class="small" hidden></p>
+    </section>
+
+    <!-- SCREEN 2: loading (also used for "calculating...") -->
+    <section id="loading-screen" hidden>
+      <div class="spinner"></div>
+      <p id="loading-text" class="status-text">Loading memes…</p>
+    </section>
+
+    <!-- SCREEN 3: playing -->
+    <section id="play-screen" hidden>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <p id="counter" class="small">Meme 1 / 10</p>
+      <h2 id="meme-title"></h2>
+      <img id="meme-img" alt="Meme to rate">
+      <div class="vote-row">
+        <button id="dislike-btn">👎 Nah</button>
+        <button id="like-btn" class="secondary vote-yes">👍 Haha</button>
+      </div>
+      <p class="small">Keyboard: ← nah · → haha</p>
+    </section>
+
+    <!-- SCREEN 4: results -->
+    <section id="results-screen" hidden>
+      <p class="small">Your humour type</p>
+      <h2 id="result-title"></h2>
+      <p id="result-blurb"></p>
+      <p id="result-score" class="status-text"></p>
+      <svg id="hexagon" viewBox="0 0 400 400" role="img" aria-label="Your humour hexagon"></svg>
+      <ul id="axis-list"></ul>
+      <div class="vote-row">
+        <button id="copy-btn" class="secondary">📋 Copy result</button>
+        <button id="again-btn">🔁 Play again</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: error -->
+    <section id="error-screen" hidden>
+      <p class="status-text">😵 Something broke</p>
+      <p id="error-text" class="small"></p>
+      <button id="retry-btn">Try again</button>
+    </section>
+  </main>
+
+  <a href="index.html" class="back-link">← Back to Meme Roulette</a>
+
+  <footer>
+    <div class="stripe"></div>
+    <p class="horn-ok">HORN <span class="ok">OK</span> PLEASE</p>
+    <p class="dipper">🪷 USE DIPPER AT NIGHT 🪷</p>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
